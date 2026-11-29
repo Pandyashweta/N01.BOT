@@ -1,3 +1,5 @@
+import { scrollToDemoClean } from '../utils/scroll';
+
 export function BottomCta() {
   return (
     <section
@@ -21,7 +23,7 @@ export function BottomCta() {
         <p className="preset-lead" style={{ color: 'var(--mint)' }}>
           Less searching. Better first drafts. More time for the work only you can do.
         </p>
-        <a href="#demo" className="btn-primary">
+        <a href="/" className="btn-primary" onClick={(e) => scrollToDemoClean(e)}>
           Try the workspace
         </a>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { scrollToDemoClean, scrollToTopClean } from '../utils/scroll';
 import { DEFAULT_THEME_COLOR } from '../utils/theme';
 
 interface NavbarProps {
@@ -34,25 +35,34 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [paletteOpen]);
 
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-    onNavigateHome?.();
-  };
-
   return (
     <>
       <nav className="site-nav" aria-label="Main navigation">
         <div className="nav-brand">
-          <a href="#top" onClick={() => onNavigateHome?.()}>
+          <a
+            href="/"
+            onClick={(e) => {
+              onNavigateHome?.();
+              scrollToTopClean(e);
+            }}
+          >
             <h3 className="preset-h3">N01.EXE</h3>
           </a>
         </div>
 
         <div className="nav-links">
-          <a href="#demo" className="nav-text-link" onClick={() => onNavigateHome?.()}>
+          <a
+            href="/"
+            className="nav-text-link"
+            onClick={(e) => scrollToDemoClean(e, onNavigateHome)}
+          >
             Demo
           </a>
-          <a href="#demo" className="btn-primary" onClick={() => onNavigateHome?.()}>
+          <a
+            href="/"
+            className="btn-primary"
+            onClick={(e) => scrollToDemoClean(e, onNavigateHome)}
+          >
             Check AI
           </a>
 
@@ -197,10 +207,24 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
       </nav>
 
       <div className={`nav-mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        <a href="#demo" className="nav-text-link" onClick={handleLinkClick}>
+        <a
+          href="/"
+          className="nav-text-link"
+          onClick={(e) => {
+            setMenuOpen(false);
+            scrollToDemoClean(e, onNavigateHome);
+          }}
+        >
           Demo
         </a>
-        <a href="#demo" className="btn-primary" onClick={handleLinkClick}>
+        <a
+          href="/"
+          className="btn-primary"
+          onClick={(e) => {
+            setMenuOpen(false);
+            scrollToDemoClean(e, onNavigateHome);
+          }}
+        >
           Check AI
         </a>
         <div

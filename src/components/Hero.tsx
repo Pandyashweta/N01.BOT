@@ -1,3 +1,5 @@
+import { scrollToDemoClean } from '../utils/scroll';
+
 export function Hero() {
   return (
     <section
@@ -55,10 +57,10 @@ export function Hero() {
           gap: '16px',
         }}
       >
-        <a href="#demo" className="btn-primary">
+        <a href="/" className="btn-primary" onClick={(e) => scrollToDemoClean(e)}>
           Check AI
         </a>
-        <a href="#demo" className="btn-secondary">
+        <a href="/" className="btn-secondary" onClick={(e) => scrollToDemoClean(e)}>
           Demo
         </a>
       </div>

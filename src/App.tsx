@@ -22,6 +22,12 @@ export function App() {
   });
 
   useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+
+  useEffect(() => {
     applyThemeColor(themeColor);
     try {
       localStorage.setItem(STORAGE_KEY, themeColor);

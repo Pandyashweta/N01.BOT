@@ -1,3 +1,5 @@
+import { scrollToTopClean } from '../utils/scroll';
+
 interface FooterProps {
   onOpenPrivacy: () => void;
   onOpenTerms: () => void;
@@ -59,7 +61,8 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
           Terms
         </button>
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => scrollToTopClean(e)}
           className="preset-ui"
           style={{
             padding: '8px 16px',
