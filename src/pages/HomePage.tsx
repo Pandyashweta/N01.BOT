@@ -1,36 +1,50 @@
 import { TryN01Link } from '../components/TryN01Link';
-import { REPO_PRESETS } from '../utils/repos';
 import type { RoutePath } from '../utils/router';
 
 interface HomePageProps {
   onNavigate: (path: RoutePath) => void;
 }
 
-const CORE_CAPABILITIES = [
-  { num: '01', title: 'Read the codebase', desc: 'Maps files, exports, and existing tests.' },
-  { num: '02', title: 'Find feature gaps', desc: 'Picks new features, skips bug fixes.' },
-  { num: '03', title: 'Write the spec', desc: 'Turns each idea into a clear prompt.' },
-  { num: '04', title: 'Write the tests', desc: 'Adds feature checks and edge cases.' },
-  { num: '05', title: 'Build the patch', desc: 'Generates a working reference diff.' },
-  { num: '06', title: 'Run in Docker', desc: 'Checks baseline fail and patch pass.' },
+const STEPS = [
+  {
+    num: '01',
+    title: 'Connect your code',
+    desc: 'Give N01 a GitHub repository to work with.',
+  },
+  {
+    num: '02',
+    title: 'Understand the project',
+    desc: 'N01 reads the code and learns how its different parts work together.',
+  },
+  {
+    num: '03',
+    title: 'Find new ideas',
+    desc: 'It looks for useful features, improvements, and things worth building.',
+  },
+  {
+    num: '04',
+    title: 'Create coding tasks',
+    desc: 'It turns those ideas into clear challenges that developers can solve.',
+  },
+  {
+    num: '05',
+    title: 'Prepare tests and solutions',
+    desc: 'Every challenge gets tests and a reference solution to check the expected result.',
+  },
+  {
+    num: '06',
+    title: 'Check everything',
+    desc: 'N01 runs checks to make sure the challenges work as expected.',
+  },
 ];
 
-const ARCH_LAYERS = [
-  'Repository Layer',
-  'Intelligence Layer',
-  'Discovery Layer',
-  'Generation Layer',
-  'Execution Layer',
-  'Output Layer',
-];
-
-const DOC_CATEGORIES = [
-  'Getting Started',
-  'System Architecture',
-  'Technical Documentation',
-  'API Reference',
-  'Installation Guide',
-  'Security Guide',
+const CAPABILITIES = [
+  { title: 'Repository Analysis', desc: 'Understand existing code.' },
+  { title: 'Idea Discovery', desc: 'Find useful things to build.' },
+  { title: 'Task Generation', desc: 'Create clear coding challenges.' },
+  { title: 'Test Generation', desc: 'Prepare checks for each task.' },
+  { title: 'Reference Solutions', desc: 'Provide working examples.' },
+  { title: 'Task Evaluation', desc: 'Check whether everything works.' },
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
@@ -41,7 +55,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      {/* 1. Hero */}
+      {/* Hero */}
       <section className="container" style={{ padding: '64px 0 40px' }}>
         <div className="hero-split">
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '20px' }}>
@@ -61,7 +75,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               >
                 <span className="status-dot" aria-hidden="true" />
                 <span className="preset-micro" style={{ color: 'var(--mint)' }}>
-                  CODING TASK FACTORY
+                  Autonomous Engineering Intelligence
                 </span>
               </span>
             </div>
@@ -73,14 +87,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h1>
 
             <p className="preset-lead" style={{ maxWidth: '620px', color: 'var(--mint)' }}>
-              Point N01 at a real repo and it builds feature tasks, tests, and working patches.
+              Turn any supported GitHub project into ready-to-solve coding challenges.
+            </p>
+
+            <p className="preset-body" style={{ maxWidth: '620px', color: 'var(--sage)' }}>
+              N01 reads your code, understands how your project works, finds things that can be
+              improved or added, and turns them into clear coding tasks - complete with tests and
+              working solutions.
             </p>
 
             <div className="hero-actions" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-              <a href="/pipeline" className="btn-primary" onClick={(e) => go(e, '/pipeline')}>
-                Explore Pipeline
+              <TryN01Link className="btn-primary" label="Try N01 ↗" />
+              <a href="/pipeline" className="btn-secondary" onClick={(e) => go(e, '/pipeline')}>
+                Explore the Pipeline →
               </a>
-              <TryN01Link className="btn-secondary" label="Try N01 ↗" />
             </div>
           </div>
 
@@ -124,10 +144,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               }}
             >
               <div style={{ color: 'var(--sage)' }}>
-                core: <span style={{ color: 'var(--mint)' }}>Python · Ollama · Qwen Coder</span>
+                input: <span style={{ color: 'var(--mint)' }}>GitHub repository</span>
               </div>
               <div style={{ color: 'var(--sage)' }}>
-                env: <span style={{ color: 'var(--mint)' }}>Git · Docker · Harbor</span>
+                output: <span style={{ color: 'var(--mint)' }}>Task spec + tests + solution</span>
               </div>
               <div
                 style={{
@@ -136,21 +156,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   color: 'var(--amber)',
                 }}
               >
-                Repo → Core Engine → Harbor Check
+                Code in. Challenges out.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Compact N01 System Overview */}
+      {/* What does N01 do? */}
       <section
         className="container"
-        style={{ padding: '24px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}
+        style={{ padding: '32px 0', display: 'flex', flexDirection: 'column', gap: '20px' }}
       >
-        <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-          01 / AT A GLANCE
-        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <h2 className="preset-h2">What does N01 do?</h2>
+          <p className="preset-lead" style={{ color: 'var(--sage)' }}>
+            You give it a code repository. N01 does the rest.
+          </p>
+        </div>
+
         <div
           className="grid-3-responsive"
           style={{
@@ -159,187 +183,105 @@ export function HomePage({ onNavigate }: HomePageProps) {
             gap: '16px',
           }}
         >
-          <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
-            <p className="preset-h2">01</p>
-            <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Repo
-            </p>
-            <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              Starts from a pinned commit
-            </p>
-          </div>
-          <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
-            <p className="preset-h2">05</p>
-            <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Tasks
-            </p>
-            <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              Five distinct features per repo
-            </p>
-          </div>
-          <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
-            <p className="preset-h2">06</p>
-            <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Steps
-            </p>
-            <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              From clone to Docker check
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Core Capabilities */}
-      <section
-        className="container"
-        style={{ padding: '24px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}
-      >
-        <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-          02 / WHAT IT DOES
-        </p>
-        <div
-          className="grid-3-responsive"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, minmax(50px, 1fr))',
-            gap: '14px',
-          }}
-        >
-          {CORE_CAPABILITIES.map((cap) => (
+          {STEPS.map((step) => (
             <div
-              key={cap.num}
+              key={step.num}
               style={{
                 backgroundColor: 'var(--surface)',
                 border: '1px solid var(--border)',
-                padding: '16px',
+                padding: '20px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '6px',
+                gap: '8px',
               }}
             >
               <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-                {cap.num}.
+                {step.num} — {step.title}
               </span>
-              <span className="preset-ui" style={{ color: 'var(--mint)' }}>
-                {cap.title}
-              </span>
-              <span className="preset-body" style={{ color: 'var(--sage)' }}>
-                {cap.desc}
-              </span>
+              <p className="preset-body" style={{ color: 'var(--mint)' }}>
+                {step.desc}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4. Pipeline Preview */}
+      {/* From a repository to a challenge */}
       <section
         className="container"
-        style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}
+        style={{ padding: '32px 0', display: 'flex', flexDirection: 'column', gap: '20px' }}
       >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <h2 className="preset-h2">From a repository to a challenge.</h2>
+          <p className="preset-lead" style={{ color: 'var(--mint)' }}>
+            One project. One idea. A complete coding task.
+          </p>
+        </div>
+
         <div
+          className="grid-2-responsive"
           style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, minmax(50px, 1fr))',
+            gap: '20px',
             backgroundColor: 'var(--surface)',
             border: '1px solid var(--border)',
-            padding: '20px',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '16px',
+            padding: '24px',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              03 / PIPELINE
-            </span>
-            <p className="preset-body" style={{ color: 'var(--mint)' }}>
-              Clone → Read code → Pick features → Write specs → Add tests &amp; patch → Verify
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              For example, give N01 the Zod repository.
+            </p>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              N01 studies the project and discovers an opportunity:
+            </p>
+            <div
+              style={{
+                backgroundColor: 'var(--bg)',
+                border: '1px dashed var(--mint)',
+                padding: '16px',
+              }}
+            >
+              <p className="preset-ui" style={{ color: 'var(--amber)' }}>
+                Challenge: Add schema metadata inspection
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <p className="preset-ui" style={{ color: 'var(--mint)' }}>
+              Then it prepares:
+            </p>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              • A clear description of what needs to be built.
+            </p>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              • Tests to check whether it works.
+            </p>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              • A reference solution showing the expected result.
+            </p>
+            <p className="preset-body" style={{ color: 'var(--sage)' }}>
+              • An evaluation to check the completed task.
+            </p>
+            <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
+              The result? A coding challenge ready to be solved.
             </p>
           </div>
-          <a href="/pipeline" className="btn-secondary" onClick={(e) => go(e, '/pipeline')}>
-            Explore Pipeline →
-          </a>
         </div>
       </section>
 
-      {/* 5. Architecture Preview */}
+      {/* Built to turn code into work */}
       <section
         className="container"
-        style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}
+        style={{ padding: '32px 0', display: 'flex', flexDirection: 'column', gap: '20px' }}
       >
-        <div
-          style={{
-            backgroundColor: 'var(--bg)',
-            border: '1px solid var(--border)',
-            padding: '20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-            }}
-          >
-            <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              04 / ARCHITECTURE
-            </span>
-            <a
-              href="/architecture"
-              className="nav-text-link"
-              onClick={(e) => go(e, '/architecture')}
-            >
-              Inspect workflow tree →
-            </a>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {ARCH_LAYERS.map((layer) => (
-              <span
-                key={layer}
-                className="preset-micro"
-                style={{
-                  border: '1px solid var(--border)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--mint)',
-                  padding: '6px 10px',
-                }}
-              >
-                {layer}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Supported Repositories Preview */}
-      <section
-        className="container"
-        style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px',
-          }}
-        >
-          <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-            05 / SUPPORTED REPOSITORIES
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <h2 className="preset-h2">Built to turn code into work.</h2>
+          <p className="preset-lead" style={{ color: 'var(--sage)' }}>
+            N01 brings the whole process together:
           </p>
-          <a
-            href="/repositories"
-            className="nav-text-link"
-            onClick={(e) => go(e, '/repositories')}
-          >
-            View all repositories →
-          </a>
         </div>
 
         <div
@@ -350,115 +292,50 @@ export function HomePage({ onNavigate }: HomePageProps) {
             gap: '16px',
           }}
         >
-          {REPO_PRESETS.map((repo) => (
+          {CAPABILITIES.map((item) => (
             <div
-              key={repo.id}
+              key={item.title}
               style={{
                 backgroundColor: 'var(--bg)',
                 border: '1px dashed var(--border)',
-                padding: '16px 20px',
+                padding: '18px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
               }}
             >
               <span className="preset-ui" style={{ color: 'var(--mint)' }}>
-                {repo.name}
+                {item.title}
               </span>
-              <a
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="preset-micro"
-                style={{ color: 'var(--sage)', textDecoration: 'underline' }}
-              >
-                {repo.id} ↗
-              </a>
-              <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-                {repo.language} · {repo.testFramework}
+              <span className="preset-body" style={{ color: 'var(--sage)' }}>
+                {item.desc}
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 7. Documentation Preview */}
-      <section
-        className="container"
-        style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '12px' }}
-      >
-        <div
-          style={{
-            backgroundColor: 'var(--surface)',
-            border: '1px solid var(--border)',
-            padding: '20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '12px',
-            }}
-          >
-            <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              06 / DOCUMENTATION
-            </span>
-            <a
-              href="/documentation"
-              className="nav-text-link"
-              onClick={(e) => go(e, '/documentation')}
-            >
-              Open PDF library →
-            </a>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {DOC_CATEGORIES.map((cat) => (
-              <span
-                key={cat}
-                className="preset-micro"
-                style={{
-                  border: '1px dashed var(--border)',
-                  color: 'var(--sage)',
-                  padding: '5px 10px',
-                }}
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Final Try N01 CTA */}
+      {/* Final CTA */}
       <section className="container" style={{ padding: '24px 0 40px' }}>
         <div
           style={{
             border: '1px dashed var(--mint)',
             backgroundColor: 'var(--surface)',
-            padding: '32px 24px',
+            padding: '36px 28px',
             display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '20px',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: '16px',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              07 / LAUNCH
-            </span>
-            <h2 className="preset-h2">TRY N01 ON A REAL REPO.</h2>
-            <p className="preset-body" style={{ color: 'var(--sage)' }}>
-              Open the N01 app to generate and verify tasks from your codebase.
-            </p>
-          </div>
-          <TryN01Link className="btn-primary" label="TRY N01 ↗" />
+          <h2 className="preset-h2">Your code is the starting point.</h2>
+          <p className="preset-lead" style={{ color: 'var(--mint)' }}>
+            Let N01 turn it into something developers can build.
+          </p>
+          <p className="preset-ui" style={{ color: 'var(--amber)' }}>
+            Code in. Challenges out.
+          </p>
+          <TryN01Link className="btn-primary" label="Try N01 ↗" />
         </div>
       </section>
     </div>
