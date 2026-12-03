@@ -13,17 +13,16 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        gap: '24px',
+        gap: '20px',
         padding: '40px 0',
       }}
     >
       <p className="preset-ui" style={{ color: 'var(--mint)' }}>
-        N01.EXE / AI WORKSPACE FOR LEAN TEAMS
+        N01 / AUTONOMOUS ENGINEERING INTELLIGENCE
       </p>
 
-      <p className="preset-body" style={{ color: 'var(--mint)' }}>
-        Grounded answers. Useful drafts. Repeatable workflows. One AI workspace with your team in
-        control.
+      <p className="preset-body" style={{ color: 'var(--sage)' }}>
+        N01 — Intelligent engineering, automated.
       </p>
 
       <div
@@ -41,7 +40,7 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
           style={{
             background: 'transparent',
             border: 'none',
-            padding: '8px 16px',
+            padding: '8px 16px 8px 0',
             color: 'var(--mint)',
           }}
         >
@@ -54,7 +53,7 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
           style={{
             background: 'transparent',
             border: 'none',
-            padding: '8px 16px',
+            padding: '8px 16px 8px 0',
             color: 'var(--mint)',
           }}
         >
@@ -65,7 +64,7 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
           onClick={(e) => scrollToTopClean(e)}
           className="preset-ui"
           style={{
-            padding: '8px 16px',
+            padding: '8px 16px 8px 0',
             color: 'var(--mint)',
           }}
         >
@@ -74,7 +73,7 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
       </div>
 
       <p className="preset-micro" style={{ color: 'var(--mint)' }}>
-        © 2026 AGENT.EXE / HUMAN IN THE LOOP. ALWAYS. BY PANDY SHWETA
+        © 2026 N01 / AUTONOMOUS ENGINEERING INTELLIGENCE
       </p>
     </footer>
   );

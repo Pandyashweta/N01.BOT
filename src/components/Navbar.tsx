@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { scrollToDemoClean, scrollToTopClean } from '../utils/scroll';
+import { scrollToDemoClean, scrollToSectionClean, scrollToTopClean } from '../utils/scroll';
 import { DEFAULT_THEME_COLOR } from '../utils/theme';
 
 interface NavbarProps {
@@ -54,16 +54,30 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
           <a
             href="/"
             className="nav-text-link"
-            onClick={(e) => scrollToDemoClean(e, onNavigateHome)}
+            onClick={(e) => scrollToSectionClean('capabilities', e, onNavigateHome)}
           >
-            Demo
+            Capabilities
+          </a>
+          <a
+            href="/"
+            className="nav-text-link"
+            onClick={(e) => scrollToSectionClean('how-it-works', e, onNavigateHome)}
+          >
+            Pipeline
+          </a>
+          <a
+            href="/"
+            className="nav-text-link"
+            onClick={(e) => scrollToSectionClean('architecture', e, onNavigateHome)}
+          >
+            Architecture
           </a>
           <a
             href="/"
             className="btn-primary"
             onClick={(e) => scrollToDemoClean(e, onNavigateHome)}
           >
-            Check AI
+            Demo
           </a>
 
           {/* Color Palette Toggle */}
@@ -192,7 +206,6 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
               </div>
             )}
           </div>
-
         </div>
 
         <button
@@ -212,10 +225,30 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
           className="nav-text-link"
           onClick={(e) => {
             setMenuOpen(false);
-            scrollToDemoClean(e, onNavigateHome);
+            scrollToSectionClean('capabilities', e, onNavigateHome);
           }}
         >
-          Demo
+          Capabilities
+        </a>
+        <a
+          href="/"
+          className="nav-text-link"
+          onClick={(e) => {
+            setMenuOpen(false);
+            scrollToSectionClean('how-it-works', e, onNavigateHome);
+          }}
+        >
+          Pipeline
+        </a>
+        <a
+          href="/"
+          className="nav-text-link"
+          onClick={(e) => {
+            setMenuOpen(false);
+            scrollToSectionClean('architecture', e, onNavigateHome);
+          }}
+        >
+          Architecture
         </a>
         <a
           href="/"
@@ -225,7 +258,7 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
             scrollToDemoClean(e, onNavigateHome);
           }}
         >
-          Check AI
+          Demo
         </a>
         <div
           style={{

@@ -364,6 +364,10 @@ h3.preset-h3 {
   .grid-3-responsive {
     grid-template-columns: 1fr !important;
   }
+
+  .grid-4-responsive {
+    grid-template-columns: repeat(2, minmax(50px, 1fr)) !important;
+  }
 }
 
 /* Mobile (<= 809px) */
@@ -403,6 +407,10 @@ h3.preset-h3 {
   }
 
   .grid-2-responsive {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-4-responsive {
     grid-template-columns: 1fr !important;
   }
 }

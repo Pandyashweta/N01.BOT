@@ -1,4 +1,4 @@
-import { scrollToDemoClean } from '../utils/scroll';
+import { scrollToDemoClean, scrollToSectionClean } from '../utils/scroll';
 
 export function Hero() {
   return (
@@ -21,7 +21,7 @@ export function Hero() {
         }}
       >
         <p className="preset-ui" style={{ color: 'var(--mint)' }}>
-          AI WORKSPACE FOR LEAN TEAMS
+          N01 / AUTONOMOUS ENGINEERING INTELLIGENCE
         </p>
 
         <div
@@ -36,16 +36,16 @@ export function Hero() {
         >
           <span className="status-dot" aria-hidden="true" />
           <span className="preset-ui" style={{ color: 'var(--mint)' }}>
-            HUMAN IN THE LOOP
+            AUTOMATED PIPELINE
           </span>
         </div>
       </div>
 
-      <h1 className="preset-h1">LESS BUSYWORK. MORE HUMAN.</h1>
+      <h1 className="preset-h1">TURN REPOSITORIES INTO ENGINEERING CHALLENGES.</h1>
 
-      <p className="preset-lead" style={{ maxWidth: '760px', color: 'var(--mint)' }}>
-        Turn scattered knowledge into clear answers, useful drafts, and workflows your team
-        controls.
+      <p className="preset-lead" style={{ maxWidth: '800px', color: 'var(--mint)' }}>
+        N01 analyzes software repositories, discovers feature opportunities, and automatically
+        generates coding tasks with tests and reference solutions.
       </p>
 
       <div
@@ -57,19 +57,23 @@ export function Hero() {
           gap: '16px',
         }}
       >
-        <a href="/" className="btn-primary" onClick={(e) => scrollToDemoClean(e)}>
-          Check AI
+        <a
+          href="/"
+          className="btn-primary"
+          onClick={(e) => scrollToSectionClean('capabilities', e)}
+        >
+          What N01 Does
         </a>
         <a href="/" className="btn-secondary" onClick={(e) => scrollToDemoClean(e)}>
-          Demo
+          Run Demo
         </a>
       </div>
 
       <p className="preset-micro" style={{ color: 'var(--sage)' }}>
-        Explore the workspace. Your team stays in control.
+        One repository. Five unique engineering challenges. One automated pipeline.
       </p>
 
-      {/* Team Workspace Mockup Window */}
+      {/* Task Factory Mockup Window */}
       <div
         style={{
           width: '100%',
@@ -89,11 +93,11 @@ export function Hero() {
           }}
         >
           <p className="preset-ui" style={{ color: 'var(--on-accent)' }}>
-            N01.EXE / TEAM WORKSPACE
+            N01.EXE / AUTONOMOUS ENGINEERING INTELLIGENCE
           </p>
         </div>
 
-        {/* 3-Column Workspace Body */}
+        {/* 3-Column Factory Body */}
         <div
           className="grid-3-responsive"
           style={{
@@ -104,48 +108,48 @@ export function Hero() {
             alignItems: 'start',
           }}
         >
-          {/* Col 1: Workspace sidebar */}
+          {/* Col 1: Factory Pipeline */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <h2 className="preset-h2" style={{ color: 'var(--mint)' }}>
               [ o_o ]
             </h2>
             <p className="preset-ui" style={{ color: 'var(--mint)' }}>
-              AGENT / READY
+              FACTORY / READY
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p className="preset-body" style={{ color: 'var(--mint)' }}>
-                01 &nbsp;Knowledge base
+                01 &nbsp;Repository analysis
               </p>
               <p className="preset-body" style={{ color: 'var(--mint)' }}>
-                02 &nbsp;Team drafts
+                02 &nbsp;Feature discovery
               </p>
               <p className="preset-body" style={{ color: 'var(--mint)' }}>
-                03 &nbsp;Workflows
+                03 &nbsp;Task &amp; test gen
               </p>
               <p className="preset-body" style={{ color: 'var(--mint)' }}>
-                04 &nbsp;Approval queue
+                04 &nbsp;Harbor validation
               </p>
             </div>
           </div>
 
-          {/* Col 2: Grounded chat */}
+          {/* Col 2: Target Repository */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <p className="preset-ui" style={{ color: 'var(--mint)' }}>
-              YOU / ASK THE WORKSPACE
+              TARGET / REPOSITORY
             </p>
             <p className="preset-lead" style={{ color: 'var(--mint)' }}>
-              What’s blocking our Friday launch?
+              Five unique engineering challenges
             </p>
             <p className="preset-body" style={{ color: 'var(--mint)' }}>
-              Two items need attention: QA sign-off and the launch email. I drafted a checklist
-              from your release brief.
+              Understands source code and architecture, discovers new feature opportunities, and
+              builds realistic tasks with tests and reference implementations.
             </p>
             <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-              SOURCES: release-brief.md [1] / launch-checklist [2]
+              STACK: Python · Ollama · Qwen Coder · Git
             </p>
           </div>
 
-          {/* Col 3: Human approval queue */}
+          {/* Col 3: Harbor Validation */}
           <div
             style={{
               border: '1px solid var(--border)',
@@ -156,13 +160,14 @@ export function Hero() {
             }}
           >
             <p className="preset-ui" style={{ color: 'var(--amber)' }}>
-              REVIEW REQUIRED
+              HARBOR / VALIDATION
             </p>
             <p className="preset-body" style={{ color: 'var(--mint)' }}>
-              Launch email / draft v1
+              Docker + Harbor Verified
             </p>
             <p className="preset-body" style={{ color: 'var(--mint)' }}>
-              Nothing gets sent until you say so. See the demo below to approve a sample draft.
+              Validates generated feature tests, regression checks, and reference solutions in
+              isolated environments.
             </p>
           </div>
         </div>

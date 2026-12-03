@@ -1,72 +1,79 @@
 import { useEffect, useRef, useState } from 'react';
 
-type TabKey = 'ask' | 'draft' | 'automate';
+type TabKey = 'discover' | 'generate' | 'validate';
 
 interface DemoConfig {
   label: string;
   prompt: string;
+  subtitle: string;
   outputLines: string[];
-  hasApproval: boolean;
-  approvalLines: string[];
+  hasOracle: boolean;
+  oracleLines: string[];
   doneStatus: string;
 }
 
 const DEMO_CONFIGS: Record<TabKey, DemoConfig> = {
-  ask: {
-    label: 'Ask',
-    prompt: 'Ask: “What changed in the latest release?”',
+  discover: {
+    label: 'Discover',
+    prompt: 'Analyze: “Inspect repository and discover 5 new feature opportunities.”',
+    subtitle: 'Filters out existing features, trivial edits, and bug fixes.',
     outputLines: [
-      '> ask ./release-notes.txt',
-      'source: const commits = ["fix: billing edge-case", "feat: export csv"]',
-      'answer: Latest release fixes a billing edge-case and adds CSV export for reports.',
+      '> n01 analyze --repo ./target-ts-service --commit a4f9c21',
+      'intel: parsed 42 TypeScript modules, 18 Vitest suites, 6 core APIs',
+      'discovered[5]:',
+      '  01. Rate-limited webhook retry queue',
+      '  02. Cursor-based pagination for audit logs',
+      '  03. Schema-validated batch CSV importer',
+      '  04. Per-tenant API key scoping & revocation',
+      '  05. Structured OpenTelemetry span exporter',
     ],
-    hasApproval: false,
-    approvalLines: [],
-    doneStatus: 'Answer ready for review',
+    hasOracle: false,
+    oracleLines: [],
+    doneStatus: 'Discovery complete: 5 distinct tasks queued',
   },
-  draft: {
-    label: 'Draft',
-    prompt: 'Draft: “Generate v1 email + changelog and mark uncertain claims.”',
+  generate: {
+    label: 'Generate',
+    prompt: 'Generate: “Build task spec, Vitest suite, and reference patch via Ollama.”',
+    subtitle: 'Powered by local Qwen2.5-Coder inference and Git patch management.',
     outputLines: [
-      '> draft ./announcement.md',
-      'source: release-notes.txt',
-      'Subject: Your latest workspace update',
-      'Hi team, this release fixes billing edge cases and adds CSV exports. Review the release notes before sharing.',
-      'Status: pending human review',
+      '> n01 generate --task 02 --model qwen2.5-coder',
+      'spec: task-02/requirements.md (acceptance criteria + constraints)',
+      'tests: task-02/tests/audit-pagination.test.ts (8 feature + edge cases)',
+      'patch: task-02/solution/oracle.patch (+142 / -11 lines)',
+      'status: task package ready for Harbor packaging',
     ],
-    hasApproval: true,
-    approvalLines: [
-      'approval: ✅ Human approved draft',
-      'draft: ready for optional automation',
-    ],
-    doneStatus: 'Human approval: pending',
+    hasOracle: false,
+    oracleLines: [],
+    doneStatus: 'Task package & reference patch generated',
   },
-  automate: {
-    label: 'Automate',
-    prompt: 'Automate: “Run nightly digest only after human sign-off.”',
+  validate: {
+    label: 'Validate',
+    prompt: 'Validate: “Run baseline (NOP) and reference (Oracle) in Harbor + Docker.”',
+    subtitle: 'Execution evidence rather than assumed success.',
     outputLines: [
-      '> automate ./nightly-workflow.json',
-      'schedule: Mondays',
-      'step 1: collect release notes',
-      'step 2: draft digest',
-      'step 3: wait approval',
-      'status: no execution until human approval',
+      '> harbor run --task task-02 --mode nop --env docker',
+      'vitest regression: 18/18 passed',
+      'vitest feature:    0/8 passed (expected baseline failure)',
+      'nop_status: VERIFIED — new tests fail on untouched repo',
     ],
-    hasApproval: true,
-    approvalLines: [
-      'approval: ✅ Human approved draft',
-      'automation: approved and ready',
+    hasOracle: true,
+    oracleLines: [
+      '> harbor run --task task-02 --mode oracle --env docker',
+      'patch applied: oracle.patch',
+      'vitest regression: 18/18 passed | vitest feature: 8/8 passed',
+      'reward: 1.0 | oracle_status: ✅ VERIFIED',
     ],
-    doneStatus: 'Human approval: pending',
+    doneStatus: 'NOP verified — ready to run Oracle validation',
   },
 };
 
-const MARQUEE_SEGMENT = 'N01.EXE • Ask → Draft → Human Approval → Automate • ';
+const MARQUEE_SEGMENT =
+  'N01.EXE • Repo Input → Feature Discovery → Task Gen → NOP & Oracle Validation • ';
 const ASCII_FACES = ['[=o_o=]', '["o_o"]', '[=o_o=]', '[ o_o ]'];
 
 export function DemoExe() {
-  const [activeTab, setActiveTab] = useState<TabKey>('ask');
-  const [phase, setPhase] = useState<'idle' | 'streaming' | 'done' | 'approved'>('idle');
+  const [activeTab, setActiveTab] = useState<TabKey>('discover');
+  const [phase, setPhase] = useState<'idle' | 'streaming' | 'done' | 'oracle_done'>('idle');
   const [displayedText, setDisplayedText] = useState<string>('> ready');
   const [faceIdx, setFaceIdx] = useState<number>(0);
 
@@ -108,7 +115,6 @@ export function DemoExe() {
       setFaceIdx((prev) => (prev + 1) % ASCII_FACES.length);
     }, 220);
 
-    // Stream character-by-character smoothly
     const intervalMs = Math.max(18, Math.floor(3200 / Math.max(1, fullText.length)));
     timerRef.current = window.setInterval(() => {
       index += 1;
@@ -126,22 +132,22 @@ export function DemoExe() {
     setDisplayedText('> ready');
   };
 
-  const handleApprove = () => {
+  const handleRunOracle = () => {
     const config = DEMO_CONFIGS[activeTab];
-    if (!config.hasApproval || phase !== 'done') return;
-    setDisplayedText((prev) => `${prev}\n${config.approvalLines.join('\n')}`);
-    setPhase('approved');
+    if (!config.hasOracle || phase !== 'done') return;
+    setDisplayedText((prev) => `${prev}\n${config.oracleLines.join('\n')}`);
+    setPhase('oracle_done');
   };
 
   const config = DEMO_CONFIGS[activeTab];
 
-  let statusText = 'Human approval: not started';
+  let statusText = 'Pipeline status: idle';
   if (phase === 'streaming') {
-    statusText = `loading… ${ASCII_FACES[faceIdx]}`;
+    statusText = `executing… ${ASCII_FACES[faceIdx]}`;
   } else if (phase === 'done') {
     statusText = config.doneStatus;
-  } else if (phase === 'approved') {
-    statusText = 'Human approval: approved manually';
+  } else if (phase === 'oracle_done') {
+    statusText = 'Harbor validation: NOP + Oracle verified (reward 1.0)';
   }
 
   return (
@@ -156,9 +162,9 @@ export function DemoExe() {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <h2 className="preset-h2">RUN IT. SEE THE DIFFERENCE.</h2>
+        <h2 className="preset-h2">RUN IT. SEE THE PIPELINE.</h2>
         <p className="preset-body" style={{ color: 'var(--mint)' }}>
-          DEMO.EXE / Ask. Draft. Approve. Move forward.
+          DEMO.EXE / Discover. Generate. Validate in Harbor.
         </p>
       </div>
 
@@ -219,7 +225,7 @@ export function DemoExe() {
         >
           {/* Tablist */}
           <div role="tablist" aria-label="Demo modes" style={{ display: 'flex', gap: '8px' }}>
-            {(['ask', 'draft', 'automate'] as TabKey[]).map((key) => {
+            {(['discover', 'generate', 'validate'] as TabKey[]).map((key) => {
               const isSelected = activeTab === key;
               return (
                 <button
@@ -236,7 +242,8 @@ export function DemoExe() {
                     border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border)',
                     backgroundColor: isSelected ? 'var(--accent)' : 'var(--surface)',
                     color: isSelected ? 'var(--on-accent)' : 'var(--sage)',
-                    transition: 'background-color 140ms ease, color 140ms ease, border-color 140ms ease',
+                    transition:
+                      'background-color 140ms ease, color 140ms ease, border-color 140ms ease',
                   }}
                 >
                   {DEMO_CONFIGS[key].label}
@@ -255,7 +262,7 @@ export function DemoExe() {
               gap: '10px',
             }}
           >
-            <div style={{ fontSize: '12px', color: 'var(--sage)' }}>Prompt example</div>
+            <div style={{ fontSize: '12px', color: 'var(--sage)' }}>Pipeline stage</div>
             <div
               style={{
                 fontFamily: 'VT323, ui-monospace, monospace',
@@ -266,9 +273,7 @@ export function DemoExe() {
             >
               {config.prompt}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--sage)' }}>
-              From your knowledge. Ready for your review.
-            </div>
+            <div style={{ fontSize: '12px', color: 'var(--sage)' }}>{config.subtitle}</div>
           </div>
 
           {/* Output Terminal Box */}
@@ -277,7 +282,7 @@ export function DemoExe() {
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
               padding: '12px',
-              minHeight: '140px',
+              minHeight: '150px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -285,7 +290,7 @@ export function DemoExe() {
             }}
           >
             <div style={{ display: 'grid', gap: '8px' }}>
-              <div style={{ fontSize: '12px', color: 'var(--sage)' }}>Run demo output</div>
+              <div style={{ fontSize: '12px', color: 'var(--sage)' }}>Execution output</div>
               <pre
                 style={{
                   margin: 0,
@@ -306,9 +311,9 @@ export function DemoExe() {
               style={{
                 fontSize: '12px',
                 color:
-                  phase === 'done' && config.hasApproval
+                  phase === 'done' && config.hasOracle
                     ? 'var(--amber)'
-                    : phase === 'approved'
+                    : phase === 'oracle_done'
                       ? 'var(--mint)'
                       : 'var(--sage)',
               }}
@@ -335,7 +340,7 @@ export function DemoExe() {
                 cursor: phase === 'streaming' ? 'not-allowed' : 'pointer',
               }}
             >
-              Run demo
+              Run stage
             </button>
 
             <button
@@ -353,10 +358,10 @@ export function DemoExe() {
               Reset
             </button>
 
-            {config.hasApproval && phase === 'done' && (
+            {config.hasOracle && phase === 'done' && (
               <button
                 type="button"
-                onClick={handleApprove}
+                onClick={handleRunOracle}
                 style={{
                   fontFamily: 'VT323, ui-monospace, monospace',
                   fontSize: '20px',
@@ -366,7 +371,7 @@ export function DemoExe() {
                   color: 'var(--bg)',
                 }}
               >
-                Approve draft
+                Run Oracle
               </button>
             )}
           </div>

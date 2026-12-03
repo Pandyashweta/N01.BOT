@@ -37,35 +37,34 @@ export function LegalView({ activeView, onBack }: LegalViewProps) {
               Privacy Policy
             </h1>
             <p className="preset-lead" style={{ color: 'var(--sage)' }}>
-              How N01.EXE handles your workspace data, queries, and approvals.
+              How N01 handles repository inputs, local AI inference, and validation artifacts.
             </p>
           </div>
 
           <hr style={{ width: '100%', border: 'none', borderTop: '1px solid var(--border)' }} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <h2 className="preset-h3">1. What we process</h2>
+            <h2 className="preset-h3">1. Local-first execution</h2>
             <p className="preset-body" style={{ color: 'var(--mint)', lineHeight: 1.45 }}>
-              N01.EXE processes workspace queries, connected source references, and draft
-              approvals solely to operate and support your team’s workspace. We do not sell your
-              workspace data or use it outside your team’s workflow.
+              N01 prioritizes local AI inference via Ollama and Qwen2.5-Coder alongside isolated
+              Docker execution via Harbor. Source repositories, generated tasks, and validation logs
+              stay within your configured environment.
             </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <h2 className="preset-h3">2. Connected tools &amp; permissions</h2>
+            <h2 className="preset-h3">2. Repository &amp; artifact data</h2>
             <p className="preset-body" style={{ color: 'var(--mint)', lineHeight: 1.45 }}>
-              When you connect third-party tools, access remains governed by your workspace
-              permissions and each provider’s policies. You decide what knowledge is shared and who
-              can review or approve drafts.
+              Only approved repositories and specified starting commits are inspected to generate
+              engineering requirements, Vitest suites, reference patches, and evaluation evidence.
             </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <h2 className="preset-h3">3. Updates to this policy</h2>
             <p className="preset-body" style={{ color: 'var(--mint)', lineHeight: 1.45 }}>
-              We may update this Privacy Policy as the workspace evolves. Continued use of the
-              service constitutes acceptance of the latest policy terms.
+              We may update this Privacy Policy as N01 evolves. Continued use of the system
+              constitutes acceptance of the latest policy terms.
             </p>
           </div>
         </article>
@@ -81,25 +80,26 @@ export function LegalView({ activeView, onBack }: LegalViewProps) {
               Terms &amp; Conditions
             </h1>
             <p className="preset-lead" style={{ color: 'var(--sage)' }}>
-              Simple, clear rules for using the N01.EXE workspace.
+              Guidelines for using the N01 Autonomous Engineering Intelligence pipeline.
             </p>
           </div>
 
           <hr style={{ width: '100%', border: 'none', borderTop: '1px solid var(--border)' }} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <h2 className="preset-h3">1. Your content &amp; ownership</h2>
+            <h2 className="preset-h3">1. Approved repositories</h2>
             <p className="preset-body" style={{ color: 'var(--mint)', lineHeight: 1.45 }}>
-              By using N01.EXE, you agree to use the workspace lawfully and retain full ownership
-              and responsibility for the content and knowledge you connect or publish.
+              You are responsible for ensuring you have the right to analyze, patch, and benchmark
+              any software repository supplied to N01.
             </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <h2 className="preset-h3">2. Human-in-the-loop review</h2>
+            <h2 className="preset-h3">2. Validation &amp; benchmarking</h2>
             <p className="preset-body" style={{ color: 'var(--mint)', lineHeight: 1.45 }}>
-              AI-generated answers and drafts are provided to assist your team; human review and
-              approval are required before relying on or distributing any output.
+              All generated tasks are verified through Harbor baseline (NOP) and reference (Oracle)
+              runs inside Docker containers. Execution logs and reward scores reflect automated
+              test outcomes.
             </p>
           </div>
         </article>

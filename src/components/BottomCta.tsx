@@ -5,26 +5,32 @@ export function BottomCta() {
     <section
       className="container"
       style={{
-        padding: '0 0 40px',
+        padding: '24px 0 40px',
       }}
     >
       <div
         style={{
           width: '100%',
           border: '1px dashed var(--mint)',
-          padding: '64px 24px',
+          backgroundColor: 'var(--surface)',
+          padding: '48px 28px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
-          gap: '24px',
+          gap: '20px',
         }}
       >
-        <h2 className="preset-h2">YOUR NEXT CHAPTER RUNS SMARTER.</h2>
+        <p className="preset-ui" style={{ color: 'var(--amber)' }}>
+          OUR GOAL
+        </p>
+        <h2 className="preset-h2">
+          ONE REPOSITORY. FIVE UNIQUE ENGINEERING CHALLENGES. ONE AUTOMATED PIPELINE.
+        </h2>
         <p className="preset-lead" style={{ color: 'var(--mint)' }}>
-          Less searching. Better first drafts. More time for the work only you can do.
+          N01 — Intelligent engineering, automated.
         </p>
         <a href="/" className="btn-primary" onClick={(e) => scrollToDemoClean(e)}>
-          Try the workspace
+          Run Pipeline Demo
         </a>
       </div>
     </section>

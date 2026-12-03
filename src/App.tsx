@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Architecture } from './components/Architecture';
 import { BottomCta } from './components/BottomCta';
-import { Comparison } from './components/Comparison';
+import { Capabilities } from './components/Capabilities';
 import { DemoExe } from './components/DemoExe';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { LegalView, type ModalKind } from './components/Modals';
 import { Navbar } from './components/Navbar';
+import { Pipeline } from './components/Pipeline';
 import { PixelMatrixBg } from './components/PixelMatrixBg';
 import { applyThemeColor, DEFAULT_THEME_COLOR } from './utils/theme';
 
@@ -60,8 +62,10 @@ export function App() {
         ) : (
           <>
             <Hero />
-            <Comparison />
+            <Capabilities />
+            <Pipeline />
             <DemoExe />
+            <Architecture />
             <BottomCta />
           </>
         )}
