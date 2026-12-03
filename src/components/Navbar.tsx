@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { scrollToDemoClean, scrollToSectionClean, scrollToTopClean } from '../utils/scroll';
+import { NAV_ITEMS, type RoutePath } from '../utils/router';
 import { DEFAULT_THEME_COLOR } from '../utils/theme';
+import { TryN01Link } from './TryN01Link';
 
 interface NavbarProps {
+  currentRoute: RoutePath;
+  onNavigate: (path: RoutePath) => void;
   themeColor: string;
   onChangeThemeColor: (hex: string) => void;
-  onNavigateHome?: () => void;
 }
 
 const PRESET_COLORS = [
@@ -19,7 +21,14 @@ const PRESET_COLORS = [
   '#e0f2fe',
 ];
 
-export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: NavbarProps) {
+const HEADER_ROUTES = NAV_ITEMS.filter((item) => item.path !== '/');
+
+export function Navbar({
+  currentRoute,
+  onNavigate,
+  themeColor,
+  onChangeThemeColor,
+}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const pickerRef = useRef<HTMLDivElement | null>(null);
@@ -35,50 +44,50 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, [paletteOpen]);
 
+  const handleNavClick = (e: React.MouseEvent, path: RoutePath) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    onNavigate(path);
+  };
+
   return (
     <>
       <nav className="site-nav" aria-label="Main navigation">
-        <div className="nav-brand">
+        <div className="nav-brand" style={{ flex: '0 0 auto' }}>
           <a
             href="/"
-            onClick={(e) => {
-              onNavigateHome?.();
-              scrollToTopClean(e);
-            }}
+            aria-current={currentRoute === '/' ? 'page' : undefined}
+            onClick={(e) => handleNavClick(e, '/')}
           >
             <h3 className="preset-h3">N01.EXE</h3>
           </a>
         </div>
 
-        <div className="nav-links">
-          <a
-            href="/"
-            className="nav-text-link"
-            onClick={(e) => scrollToSectionClean('capabilities', e, onNavigateHome)}
-          >
-            Capabilities
-          </a>
-          <a
-            href="/"
-            className="nav-text-link"
-            onClick={(e) => scrollToSectionClean('how-it-works', e, onNavigateHome)}
-          >
-            Pipeline
-          </a>
-          <a
-            href="/"
-            className="nav-text-link"
-            onClick={(e) => scrollToSectionClean('architecture', e, onNavigateHome)}
-          >
-            Architecture
-          </a>
-          <a
-            href="/"
+        <div className="nav-links" style={{ gap: '16px', flexWrap: 'wrap' }}>
+          {HEADER_ROUTES.map((item) => {
+            const isActive = currentRoute === item.path;
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                aria-current={isActive ? 'page' : undefined}
+                className={`nav-text-link${isActive ? ' active' : ''}`}
+                onClick={(e) => handleNavClick(e, item.path)}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+
+          <TryN01Link
             className="btn-primary"
-            onClick={(e) => scrollToDemoClean(e, onNavigateHome)}
-          >
-            Demo
-          </a>
+            style={{
+              padding: '7px 14px',
+              border: '1px solid var(--amber)',
+              boxShadow: 'inset 0 0 0 1px var(--bg)',
+            }}
+            label="TRY N01 ↗"
+          />
 
           {/* Color Palette Toggle */}
           <div ref={pickerRef} style={{ position: 'relative' }}>
@@ -88,7 +97,7 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
               aria-expanded={paletteOpen}
               aria-label="Open color palette"
               onClick={() => setPaletteOpen((prev) => !prev)}
-              style={{ gap: '8px' }}
+              style={{ gap: '8px', padding: '6px 12px' }}
             >
               <span
                 aria-hidden="true"
@@ -220,46 +229,21 @@ export function Navbar({ themeColor, onChangeThemeColor, onNavigateHome }: Navba
       </nav>
 
       <div className={`nav-mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        <a
-          href="/"
-          className="nav-text-link"
-          onClick={(e) => {
-            setMenuOpen(false);
-            scrollToSectionClean('capabilities', e, onNavigateHome);
-          }}
-        >
-          Capabilities
-        </a>
-        <a
-          href="/"
-          className="nav-text-link"
-          onClick={(e) => {
-            setMenuOpen(false);
-            scrollToSectionClean('how-it-works', e, onNavigateHome);
-          }}
-        >
-          Pipeline
-        </a>
-        <a
-          href="/"
-          className="nav-text-link"
-          onClick={(e) => {
-            setMenuOpen(false);
-            scrollToSectionClean('architecture', e, onNavigateHome);
-          }}
-        >
-          Architecture
-        </a>
-        <a
-          href="/"
-          className="btn-primary"
-          onClick={(e) => {
-            setMenuOpen(false);
-            scrollToDemoClean(e, onNavigateHome);
-          }}
-        >
-          Demo
-        </a>
+        {HEADER_ROUTES.map((item) => {
+          const isActive = currentRoute === item.path;
+          return (
+            <a
+              key={item.path}
+              href={item.path}
+              aria-current={isActive ? 'page' : undefined}
+              className={`nav-text-link${isActive ? ' active' : ''}`}
+              onClick={(e) => handleNavClick(e, item.path)}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+        <TryN01Link className="btn-primary" label="TRY N01 ↗" />
         <div
           style={{
             display: 'flex',

@@ -26,3 +26,17 @@ export function scrollToSectionClean(
 export function scrollToDemoClean(e?: MouseEvent, beforeScroll?: () => void) {
   scrollToSectionClean('demo', e, beforeScroll);
 }
+
+export function scrollToDemoAndFocusRepo(e?: MouseEvent, beforeScroll?: () => void) {
+  e?.preventDefault();
+  beforeScroll?.();
+  window.setTimeout(() => {
+    document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+      document.getElementById('demo-repo-selector')?.focus({ preventScroll: true });
+    }, 350);
+  }, 0);
+  if (window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
