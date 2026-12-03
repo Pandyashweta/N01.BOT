@@ -53,9 +53,9 @@ export function DocumentationPage() {
         <p className="preset-micro" style={{ color: 'var(--amber)' }}>
           ROUTE / /documentation
         </p>
-        <h1 className="preset-h1">Documentation Library</h1>
+        <h1 className="preset-h1">Documentation</h1>
         <p className="preset-lead" style={{ color: 'var(--sage)', maxWidth: '760px' }}>
-          PDF specifications, architecture guides, and reference manuals organized by category.
+          PDF guides, specs, and setup notes.
         </p>
       </div>
 
@@ -104,9 +104,8 @@ export function DocumentationPage() {
             {selectedCategory !== 'All' ? ` IN "${selectedCategory.toUpperCase()}"` : ''}
           </p>
           <p className="preset-body" style={{ color: 'var(--mint)', maxWidth: '720px' }}>
-            No PDF files currently exist in <code>public/docs/</code>. Place verified PDF documents
-            in <code>public/docs/</code> and register their metadata (title, category, version,
-            updated date, file size, and path) to enable preview and download.
+            No PDFs in <code>public/docs/</code> yet. Add your PDF files there and list them here to
+            turn on preview and download.
           </p>
           <div
             style={{

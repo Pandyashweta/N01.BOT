@@ -13,10 +13,9 @@ export function DemoPage() {
         <p className="preset-micro" style={{ color: 'var(--amber)' }}>
           ROUTE / /demo
         </p>
-        <h1 className="preset-h1">Video Demonstration</h1>
+        <h1 className="preset-h1">Video Demo</h1>
         <p className="preset-lead" style={{ color: 'var(--sage)', maxWidth: '760px' }}>
-          N01 — Autonomous Coding Task Factory Walkthrough. End-to-end presentation of repository
-          analysis, task generation, and Harbor validation.
+          Walkthrough of N01 reading a repo, building a task, and checking it in Harbor.
         </p>
       </div>
 
@@ -43,10 +42,10 @@ export function DemoPage() {
           }}
         >
           <span className="preset-micro" style={{ color: 'var(--mint)' }}>
-            DEMO_PLAYER.EXE / 16:9 PRESENTATION
+            DEMO_PLAYER.EXE / 16:9
           </span>
           <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-            NO VIDEO ATTACHED
+            NO VIDEO YET
           </span>
         </div>
 
@@ -69,8 +68,8 @@ export function DemoPage() {
             [ VIDEO PLACEHOLDER ]
           </h2>
           <p className="preset-body" style={{ color: 'var(--sage)', maxWidth: '560px' }}>
-            No video file is currently loaded. Add a demonstration recording to{' '}
-            <code>public/demo/</code> and attach its source path to enable playback.
+            No video uploaded yet. Drop a recording in <code>public/demo/</code> and hook up the
+            path when ready.
           </p>
         </div>
 

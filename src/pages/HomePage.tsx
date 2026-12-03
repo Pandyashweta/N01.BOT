@@ -7,12 +7,12 @@ interface HomePageProps {
 }
 
 const CORE_CAPABILITIES = [
-  { num: '01', title: 'Repository Analysis', desc: 'Inspects source code, APIs, and tests.' },
-  { num: '02', title: 'Feature Discovery', desc: 'Finds non-trivial new feature opportunities.' },
-  { num: '03', title: 'Task Generation', desc: 'Authors structured engineering challenges.' },
-  { num: '04', title: 'Test Generation', desc: 'Creates feature and regression test suites.' },
-  { num: '05', title: 'Solution Generation', desc: 'Produces reproducible reference patches.' },
-  { num: '06', title: 'Harbor Validation', desc: 'Verifies NOP and Oracle runs in Docker.' },
+  { num: '01', title: 'Read the codebase', desc: 'Maps files, exports, and existing tests.' },
+  { num: '02', title: 'Find feature gaps', desc: 'Picks new features, skips bug fixes.' },
+  { num: '03', title: 'Write the spec', desc: 'Turns each idea into a clear prompt.' },
+  { num: '04', title: 'Write the tests', desc: 'Adds feature checks and edge cases.' },
+  { num: '05', title: 'Build the patch', desc: 'Generates a working reference diff.' },
+  { num: '06', title: 'Run in Docker', desc: 'Checks baseline fail and patch pass.' },
 ];
 
 const ARCH_LAYERS = [
@@ -61,7 +61,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               >
                 <span className="status-dot" aria-hidden="true" />
                 <span className="preset-micro" style={{ color: 'var(--mint)' }}>
-                  AUTONOMOUS ENGINEERING INTELLIGENCE
+                  CODING TASK FACTORY
                 </span>
               </span>
             </div>
@@ -73,8 +73,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h1>
 
             <p className="preset-lead" style={{ maxWidth: '620px', color: 'var(--mint)' }}>
-              An AI-powered platform that transforms software repositories into structured
-              engineering tasks, complete with tests and reference solutions.
+              Point N01 at a real repo and it builds feature tasks, tests, and working patches.
             </p>
 
             <div className="hero-actions" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
@@ -137,7 +136,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   color: 'var(--amber)',
                 }}
               >
-                Repository → Core Engine → Harbor Validation
+                Repo → Core Engine → Harbor Check
               </div>
             </div>
           </div>
@@ -150,7 +149,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         style={{ padding: '24px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}
       >
         <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-          01 / SYSTEM OVERVIEW
+          01 / AT A GLANCE
         </p>
         <div
           className="grid-3-responsive"
@@ -163,28 +162,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
             <p className="preset-h2">01</p>
             <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Repository Input
+              Repo
             </p>
             <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              Pinned starting commit
+              Starts from a pinned commit
             </p>
           </div>
           <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
             <p className="preset-h2">05</p>
             <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Challenges Per Repo
+              Tasks
             </p>
             <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              Distinct feature tasks
+              Five distinct features per repo
             </p>
           </div>
           <div style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', padding: '18px' }}>
             <p className="preset-h2">06</p>
             <p className="preset-ui" style={{ color: 'var(--mint)', marginTop: '6px' }}>
-              Pipeline Stages
+              Steps
             </p>
             <p className="preset-micro" style={{ color: 'var(--sage)', marginTop: '4px' }}>
-              Intake to Harbor validation
+              From clone to Docker check
             </p>
           </div>
         </div>
@@ -196,7 +195,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         style={{ padding: '24px 0', display: 'flex', flexDirection: 'column', gap: '14px' }}
       >
         <p className="preset-micro" style={{ color: 'var(--amber)' }}>
-          02 / CORE CAPABILITIES
+          02 / WHAT IT DOES
         </p>
         <div
           className="grid-3-responsive"
@@ -251,10 +250,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              03 / PIPELINE PREVIEW
+              03 / PIPELINE
             </span>
             <p className="preset-body" style={{ color: 'var(--mint)' }}>
-              Intake → Analysis → Discovery → Task Gen → Tests &amp; Solution → Harbor Validation
+              Clone → Read code → Pick features → Write specs → Add tests &amp; patch → Verify
             </p>
           </div>
           <a href="/pipeline" className="btn-secondary" onClick={(e) => go(e, '/pipeline')}>
@@ -288,7 +287,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             }}
           >
             <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              04 / ARCHITECTURE PREVIEW
+              04 / ARCHITECTURE
             </span>
             <a
               href="/architecture"
@@ -408,7 +407,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             }}
           >
             <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              06 / DOCUMENTATION PREVIEW
+              06 / DOCUMENTATION
             </span>
             <a
               href="/documentation"
@@ -452,11 +451,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <span className="preset-micro" style={{ color: 'var(--amber)' }}>
-              07 / LAUNCH APPLICATION
+              07 / LAUNCH
             </span>
-            <h2 className="preset-h2">READY TO RUN N01?</h2>
+            <h2 className="preset-h2">TRY N01 ON A REAL REPO.</h2>
             <p className="preset-body" style={{ color: 'var(--sage)' }}>
-              Open the external N01 AI application to generate and validate engineering tasks.
+              Open the N01 app to generate and verify tasks from your codebase.
             </p>
           </div>
           <TryN01Link className="btn-primary" label="TRY N01 ↗" />

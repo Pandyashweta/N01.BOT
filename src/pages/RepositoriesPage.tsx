@@ -17,8 +17,7 @@ export function RepositoriesPage() {
         </p>
         <h1 className="preset-h1">Supported Repositories</h1>
         <p className="preset-lead" style={{ color: 'var(--sage)', maxWidth: '760px' }}>
-          Approved open-source targets configured for N01. Adapter verification status is reported
-          honestly without fabricated execution results.
+          Repos wired into N01 right now. Status reflects what is actually verified, not guesswork.
         </p>
       </div>
 

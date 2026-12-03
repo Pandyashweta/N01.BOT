@@ -357,8 +357,7 @@ export function ArchitecturePage() {
         </p>
         <h1 className="preset-h1">System Architecture</h1>
         <p className="preset-lead" style={{ color: 'var(--sage)', maxWidth: '760px' }}>
-          Explore N01&apos;s six architectural layers. Click any layer or module to inspect its
-          purpose, responsibilities, inputs, outputs, and associated source modules.
+          Click any layer or module in the tree to see what it does and which files handle it.
         </p>
       </div>
 

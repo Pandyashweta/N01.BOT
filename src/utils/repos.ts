@@ -23,8 +23,8 @@ export const REPO_PRESETS: RepoPreset[] = [
     buildSystem: 'pnpm',
     adapterStatus: 'Configured (Pending Verification)',
     verifiedCapabilities: [
-      'No verified runtime results recorded in this static site yet',
-      'Configured target: TypeScript / Vitest / pnpm',
+      'Not yet verified in a live run',
+      'Configured for TypeScript, Vitest, and pnpm',
     ],
   },
   {
@@ -38,8 +38,8 @@ export const REPO_PRESETS: RepoPreset[] = [
     buildSystem: 'Python',
     adapterStatus: 'Configured (Pending Verification)',
     verifiedCapabilities: [
-      'No verified runtime results recorded in this static site yet',
-      'Configured target: Python / pytest',
+      'Not yet verified in a live run',
+      'Configured for Python and pytest',
     ],
   },
   {
@@ -53,8 +53,8 @@ export const REPO_PRESETS: RepoPreset[] = [
     buildSystem: 'CMake',
     adapterStatus: 'Configured (Pending Verification)',
     verifiedCapabilities: [
-      'No verified runtime results recorded in this static site yet',
-      'Configured target: C++ / CMake / CTest',
+      'Not yet verified in a live run',
+      'Configured for C++, CMake, and CTest',
     ],
   },
 ];

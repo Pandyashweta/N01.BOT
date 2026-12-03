@@ -13,56 +13,56 @@ const PIPELINE_STAGES: PipelineStage[] = [
   {
     num: '01',
     title: 'Repository Intake',
-    purpose: 'Establish a clean, deterministic starting point from an approved Git repository.',
-    input: 'Approved repository URL, target branch, and pinned base commit hash.',
+    purpose: 'Grab a clean copy of the repo at a fixed commit.',
+    input: 'Repo URL, branch, and commit hash.',
     processing:
-      'Clones the repository, checks out the pinned commit, and detects language, build tooling, and test runner.',
-    output: 'Immutable workspace snapshot and repository metadata manifest.',
+      'Clones the repo, checks out that commit, and spots the language and test runner.',
+    output: 'A clean workspace ready to inspect.',
   },
   {
     num: '02',
     title: 'Repository Analysis',
-    purpose: 'Build a structured understanding of codebase architecture, APIs, and test coverage.',
-    input: 'Workspace snapshot and repository metadata manifest.',
+    purpose: 'Figure out how the project is laid out and what it already does.',
+    input: 'The clean workspace.',
     processing:
-      'Parses source tree structure, public interfaces, dependency graphs, and existing test suites.',
-    output: 'Codebase intelligence index and module dependency summary.',
+      'Reads the folder tree, public APIs, dependencies, and existing test files.',
+    output: 'A map of the codebase and where tests live.',
   },
   {
     num: '03',
     title: 'Feature Discovery',
-    purpose: 'Identify meaningful new feature opportunities while filtering out trivial edits.',
-    input: 'Codebase intelligence index and existing feature surface.',
+    purpose: 'Find real features worth building instead of tiny tweaks or bug fixes.',
+    input: 'The codebase map.',
     processing:
-      'Prompts local Qwen Coder via Ollama to propose self-contained, testable feature additions and exclude bug fixes.',
-    output: 'Ranked list of candidate feature specifications with scope boundaries.',
+      'Asks local Qwen Coder (via Ollama) for self-contained feature ideas and drops duplicates or fixes.',
+    output: 'A shortlist of five solid feature ideas.',
   },
   {
     num: '04',
     title: 'Task Generation',
-    purpose: 'Transform each discovered feature into a clear, reproducible engineering challenge.',
-    input: 'Selected feature candidate and relevant source context.',
+    purpose: 'Turn each idea into a clear engineering task.',
+    input: 'A chosen feature idea and the files around it.',
     processing:
-      'Drafts problem statement, acceptance criteria, constraints, and target file hints.',
-    output: 'Structured task specification (requirements and evaluation criteria).',
+      'Writes the problem statement, what needs to pass, and any constraints.',
+    output: 'A finished task spec.',
   },
   {
     num: '05',
     title: 'Test and Solution Generation',
-    purpose: 'Create executable verification tests and a working reference implementation patch.',
-    input: 'Structured task specification and repository test framework configuration.',
+    purpose: 'Write the tests that check the feature and a working patch that passes them.',
+    input: 'The task spec and the repo test setup.',
     processing:
-      'Generates feature-specific tests, regression checks, and a Git diff reference patch.',
-    output: 'Test suite additions and reproducible oracle.patch.',
+      'Generates new feature tests, keeps regression checks intact, and exports a clean Git diff.',
+    output: 'New test files and a reference oracle.patch.',
   },
   {
     num: '06',
     title: 'Harbor Validation',
-    purpose: 'Verify task correctness through isolated NOP and Oracle container execution.',
-    input: 'Task package, test suite, oracle.patch, and base commit.',
+    purpose: 'Prove the tests fail before the patch and pass after it.',
+    input: 'The task spec, tests, patch, and base commit.',
     processing:
-      'Runs NOP (untouched repo: new tests must fail, regression must pass) and Oracle (patched repo: all tests must pass) in Docker via Harbor.',
-    output: 'Packaged Harbor task bundle, execution logs, and validation report.',
+      'Runs NOP (unpatched: new tests must fail, old tests pass) and Oracle (patched: everything passes) in Docker via Harbor.',
+    output: 'A packaged task bundle with logs and pass/fail results.',
   },
 ];
 
@@ -106,7 +106,7 @@ export function PipelinePage() {
           </p>
           <h1 className="preset-h1">Six-Stage Pipeline</h1>
           <p className="preset-lead" style={{ color: 'var(--sage)', maxWidth: '720px' }}>
-            Inspect each stage of the N01 task factory from repository intake to Harbor validation.
+            How N01 goes from a Git commit to a verified task package.
           </p>
         </div>
 
